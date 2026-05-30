@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EditBazaar.in - Premium Video Editing Hub</title>
+    <!-- Premium Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        :root { 
+            --primary: #00f2fe; 
+            --primary-hover: #4facfe;
+            --accent: #7f00ff;
+            --danger: #ff0055; 
+            --success: #00ff66; 
+            --bg-gradient: linear-gradient(135deg, #0f0c1b 0%, #16103c 50%, #05030a 100%);
+            --glass-card: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --text-main: #ffffff;
+            --text-muted: #a0aec0;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body { 
+            background: var(--bg-gradient); 
+            color: var(--text-main); 
+            min-height: 100vh;
+            padding-bottom: 50px;
+        }
+
+        /* Premium Futuristic Logo Header */
+        header {
+            background: rgba(15, 12, 27, 0.7);
+            backdrop-filter: blur(12px);
+            padding: 22px;
+            border-bottom: 1px solid var(--glass-border);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-shadow: 0 0 20px rgba(0, 242, 254, 0.3);
+        }
+
+        /* Glowing Premium Shield Icon */
+        .logo-icon {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            padding: 6px 12px;
+            border-radius: 10px;
+            font-size: 20px;
+            box-shadow: 0 0 15px rgba(0, 242, 254, 0.6);
+            display: inline-block;
+        }
+
+        .logo span {
+            color: var(--primary);
+            background: linear-gradient(to right, #00f2fe, #4facfe);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .container { 
+            max-width: 600px; 
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        /* Cyberpunk Styled Tabs */
+        .tabs { 
+            display: flex; 
+            background: rgba(255, 255, 255, 0.05);
+            padding: 6px;
+            border-radius: 14px;
+            margin-bottom: 30px; 
+            border: 1px solid var(--glass-border);
+        }
+
+        .tab-btn { 
+            flex: 1; 
+            padding: 14px 10px; 
+            border: none; 
+            background: transparent; 
+            font-weight: 600; 
+            cursor: pointer; 
+            border-radius: 10px; 
+            font-size: 14px; 
+            color: var(--text-muted);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .tab-btn.active { 
+            background: linear-gradient(135deg, var(--accent) 0%, #a100ff 100%); 
+            color: #fff; 
+            box-shadow: 0 4px 15px rgba(127, 0, 255, 0.4);
+        }
+
+        /* Futuristic Glass Container */
+        .main-card {
+            background: var(--glass-card);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 35px 25px;
+            border-radius: 24px;
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.1);
+        }
+
+        h2 { 
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            background: linear-gradient(to right, #fff, #cbd5e1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 30px;
+        }
+
+        .form-section { display: none; }
+        .form-section.active { display: block; }
+        
+        .form-group { margin-bottom: 22px; }
+        
+        label { 
+            display: block; 
+            font-weight: 500; 
+            margin-bottom: 10px; 
+            font-size: 14px;
+            color: #e2e8f0;
+        }
+
+        /* Dark Mode Inputs */
+        input, select, textarea { 
+            width: 100%; 
+            padding: 14px 18px; 
+            border: 1px solid rgba(255,255,255,0.1); 
+            border-radius: 12px; 
+            background: rgba(0, 0, 0, 0.2);
+            font-size: 15px;
+            color: #fff;
+            transition: all 0.2s ease;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: rgba(0, 0, 0, 0.4);
+            box-shadow: 0 0 15px rgba(0, 242, 254, 0.25);
+        }
+
+        select option {
+            background: #16103c;
+            color: #fff;
+        }
+
+        /* Notice badge for Minimum Budget */
+        .budget-notice {
+            font-size: 12px;
+            color: #ffaa00;
+            margin-top: 6px;
+            display: block;
+            font-weight: 500;
+        }
+
+        /* Neon Glowing Button */
+        button.submit-btn { 
+            width: 100%; 
+            padding: 16px; 
+            background: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%); 
+            color: #000; 
+            border: none; 
+            border-radius: 12px; 
+            font-size: 16px; 
+            font-weight: 700; 
+            cursor: pointer; 
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(0, 242, 254, 0.3);
+        }
+
+        button.submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(0, 242, 254, 0.5);
+        }
+
+        /* Sleek Success/QR Area */
+        .qr-box { 
+            text-align: center; 
+            background: rgba(255, 255, 255, 0.02); 
+            border: 1px solid rgba(0, 242, 254, 0.2); 
+            padding: 25px; 
+            border-radius: 16px; 
+            margin-top: 30px; 
+            display: none; 
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .qr-box h3 { color: var(--success); margin-bottom: 12px; font-size: 20px; }
+        .qr-box p { font-size: 14px; color: var(--text-muted); margin-bottom: 18px; }
+
+        /* Stylized QR Image Design */
+        .qr-image-container {
+            background: #fff;
+            padding: 15px;
+            border-radius: 16px;
+            display: inline-block;
+            margin-bottom: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+        }
+
+        .qr-image-container img {
+            max-width: 180px;
+            display: block;
+        }
+
+        /* Dashboard Item Cards (Editors / Feed) */
+        .project-card { 
+            border: 1px solid var(--glass-border); 
+            padding: 22px; 
+            border-radius: 16px; 
+            margin-bottom: 18px; 
+            background: rgba(255,255,255,0.02); 
+            position: relative;
+            transition: all 0.2s ease;
+        }
+
+        .project-card:hover {
+            background: rgba(255,255,255,0.04);
+            border-color: rgba(0, 242, 254, 0.2);
+        }
+
+        .project-card h4 { font-size: 18px; margin-bottom: 8px; color: #fff; }
+        .project-card p { font-size: 14px; color: var(--text-muted); margin-bottom: 12px; }
+
+        .action-btn {
+            background: rgba(0, 242, 254, 0.1);
+            color: var(--primary);
+            border: 1px solid rgba(0, 242, 254, 0.2);
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 13px;
+            transition: all 0.2s;
+        }
+
+        .action-btn:hover {
+            background: var(--primary);
+            color: #000;
+        }
+
+        .block-btn { 
+            background: rgba(255, 0, 85, 0.1); 
+            color: var(--danger); 
+            border: 1px solid rgba(255, 0, 85, 0.2); 
+            padding: 8px 14px; 
+            border-radius: 8px; 
+            cursor: pointer; 
+            font-weight: 600;
+            font-size: 13px;
+            float: right; 
+        }
+        .block-btn:hover {
+            background: var(--danger);
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <!-- Premium Glowing Logo -->
+    <div class="logo">
+        <span class="logo-icon">⚡</span> EditBazaar<span>.in</span>
+    </div>
+</header>
+
+<div class="container">
+    <!-- Neon Navigation Tabs -->
+    <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('client')">Client Workspace</button>
+        <button class="tab-btn" onclick="switchTab('editor')">Find Work</button>
+        <button class="tab-btn" onclick="switchTab('admin')">Console</button>
+    </div>
+
+    <div class="main-card">
+        <!-- Client Form Section -->
+        <div id="client-section" class="form-section active">
+            <h2>Order Video Editing</h2>
+            <p class="subtitle">Submit details to hire professional creators instantly.</p>
+            <form id="clientForm" onsubmit="handleClientSubmit(event)">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" required id="c-name" placeholder="Enter your name">
+                </div>
+                <div class="form-group">
+                    <label>WhatsApp Business Number</label>
+                    <input type="tel" required id="c-phone" placeholder="+91 XXXXX XXXXX">
+                </div>
+                <div class="form-group">
+                    <label>Project Video Type</label>
+                    <select id="c-type">
+                        <option>YouTube Long Form</option>
+                        <option>Instagram Reels / Shorts</option>
+                        <option>Corporate Promo Video</option>
+                        <option>Gaming/Vlog Edit</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Raw Files Link (Drive/Mega)</label>
+                    <input type="url" required id="c-link" placeholder="https://drive.google.com/...">
+                </div>
+                <div class="form-group">
+                    <label>Allocated Budget (₹)</label>
+                    <input type="number" required id="c-budget" min="500" placeholder="Minimum amount ₹500">
+                    <span class="budget-notice">⚠️ dhyan dein: Hum sirf ₹500 ya usse upar ke premium projects accept karte hain.</span>
+                </div>
+                <button type="submit" class="submit-btn">Post Project Order</button>
+            </form>
+            
+            <!-- Modern Privacy-Focused QR Box -->
+            <div id="payment-box" class="qr-box">
+                <h3>🎉 Order Placed Successfully!</h3>
+                <p>Scan the QR Code below to make the secure verification payment.</p>
+                
+                <!-- Displaying QR Image Directly -->
+                <div class="qr-image-container">
+                    <!-- TIP: Apne QR Code ki image ko 'my-qr.png' naam se is file ke same folder me save kar dein -->
+                    <img src="my-qr.png" alt="Scan to Pay via UPI" onerror="this.src='https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=upi://pay?pa=9142423778-2@ybl%26pn=EditBazaar%26am=500';">
+                </div>
+
+                <p style="font-weight: 600; margin: 10px 0; font-size: 15px; color: #fff;">UPI ID: <span style="color:var(--primary);">9142423778-2@ybl</span></p>
+                
+                <button id="direct-pay-link" class="submit-btn" style="background:linear-gradient(135deg, #00ff66 0%, #00ea58 100%); color:#000; box-shadow: 0 4px 20px rgba(0,255,102,0.3); margin-top: 10px;">
+                    Click to Pay via UPI App
+                </button>
+            </div>
+        </div>
+
+        <!-- Editor Form Section -->
+        <div id="editor-section" class="form-section">
+            <h2>Editor Onboarding</h2>
+            <p class="subtitle">Join the elite pool and pull live briefs from the system.</p>
+            <form id="editorForm" onsubmit="handleEditorSubmit(event)">
+                <div class="form-group">
+                    <label>Your Professional Name</label>
+                    <input type="text" required id="e-name" placeholder="Your brand name">
+                </div>
+                <div class="form-group">
+                    <label>WhatsApp Contact</label>
+                    <input type="tel" required id="e-phone" placeholder="Active mobile number">
+                </div>
+                <div class="form-group">
+                    <label>Showcase Portfolio Link</label>
+                    <input type="url" required id="e-portfolio" placeholder="Behance, YouTube, or Drive">
+                </div>
+                <button type="submit" class="submit-btn" style="background: linear-gradient(135deg, var(--accent) 0%, #a100ff 100%); color:#fff; box-shadow: 0 4px 20px rgba(127,0,255,0.3);">Apply as Creator</button>
+            </form>
+
+            <h2 style="margin-top: 40px; font-size: 18px; border-bottom: 1px solid var(--glass-border); padding-bottom: 10px;">Available System Feed</h2>
+            <div id="project-list-editor" style="margin-top: 20px;">
+                <p style="text-align:center; color: var(--text-muted); font-size: 14px; padding: 20px;">Scanning for active briefs...</p>
+            </div>
+        </div>
+
+        <!-- Admin Section -->
+        <div id="admin-section" class="form-section">
+            <h2>Operational Console</h2>
+            <p class="subtitle">System oversight terminal, token management, and data logs.</p>
+            
+            <h3 style="font-size: 16px; margin: 25px 0 15px 0; color:var(--primary);">Active Client Pipeline</h3>
+            <div id="admin-orders-list"></div>
+            
+            <h3 style="font-size: 16px; margin: 35px 0 15px 0; color:var(--primary);">Verified System Creators</h3>
+            <div id="admin-editors-list"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    let orders = JSON.parse(localStorage.getItem('orders')) || [];
+    let editors = JSON.parse(localStorage.getItem('editors')) || [];
+    let blockedUsers = JSON.parse(localStorage.getItem('blocked')) || [];
+
+    function switchTab(tab) {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.form-section').forEach(s => s.classList.remove('active'));
+        if(event && event.target) {
+            event.target.classList.add('active');
+        }
+        document.getElementById(tab + '-section').classList.add('active');
+        if(tab === 'admin') renderAdmin();
+        if(tab === 'editor') renderEditorProjects();
+    }
+
+    function handleClientSubmit(e) {
+        e.preventDefault();
+        let phone = document.getElementById('c-phone').value;
+        let budget = parseFloat(document.getElementById('c-budget').value);
+
+        if(blockedUsers.includes(phone)) { alert('Access Denied: Terminal restricted.'); return; }
+        
+        if(budget < 500) {
+            alert('Galti! Hamari website par minimum order budget ₹500 hai. Kripya badha kar likhein.');
+            return;
+        }
+        
+        orders.push({ 
+            id: Date.now(), 
+            name: document.getElementById('c-name').value, 
+            phone: phone, 
+            type: document.getElementById('c-type').value, 
+            link: document.getElementById('c-link').value, 
+            budget: budget, 
+            status: 'Pending' 
+        });
+        localStorage.setItem('orders', JSON.stringify(orders));
+        
+        // Dynamic UPI Link generate karega bina phone number leak kiye
+        let upiId = "9142423778-2@ybl";
+        let merchantName = encodeURIComponent("EditBazaar");
+        let upiDeepLink = `upi://pay?pa=${upiId}&pn=${merchantName}&am=${budget}&cu=INR`;
+        
+        document.getElementById('direct-pay-link').onclick = function() {
+            window.location.href = upiDeepLink;
+        };
+
+        document.getElementById('clientForm').reset();
+        document.getElementById('payment-box').style.display = 'block';
+    }
+
+    function handleEditorSubmit(e) {
+        e.preventDefault();
+        let phone = document.getElementById('e-phone').value;
+        if(blockedUsers.includes(phone)) { alert('Access Denied: Terminal restricted.'); return; }
+        
+        editors.push({ 
+            name: document.getElementById('e-name').value, 
+            phone: phone, 
+            portfolio: document.getElementById('e-portfolio').value 
+        });
+        localStorage.setItem('editors', JSON.stringify(editors));
+        alert('Database Synced: Onboarding locked.');
+        document.getElementById('editorForm').reset();
+    }
+
+    function renderAdmin() {
+        let orderDiv = document.getElementById('admin-orders-list');
+        let editorDiv = document.getElementById('admin-editors-list');
+        
+        orderDiv.innerHTML = orders.length === 0 ? '<p style="color:var(--text-muted); font-size:14px;">Pipeline clean. No logs.</p>' : '';
+        orders.forEach(o => {
+            orderDiv.innerHTML += `
+                <div class="project-card">
+                    <button class="block-btn" onclick="blockUser('${o.phone}')">Restrict</button>
+                    <h4>${o.type}</h4>
+                    <p>Client: ${o.name} | Contact: ${o.phone}</p>
+                    <p>Link: <a href="${o.link}" target="_blank" style="color:var(--primary); text-decoration:none;">Open Asset Folder ↗</a></p>
+                    <p>Budget: <span style="color:var(--success)">₹${o.budget}</span></p>
+                    <div style="margin-top:15px; display:flex; gap:12px; align-items:center;">
+                        <input type="number" id="mod-budget-${o.id}" value="${Math.round(o.budget*0.7)}" style="width:110px; padding:8px; border-radius:6px;">
+                        <button class="action-btn" onclick="approveToEditor(${o.id})">Broadcast Live</button>
+                    </div>
+                </div>`;
+        });
+
+        editorDiv.innerHTML = editors.length === 0 ? '<p style="color:var(--text-muted); font-size:14px;">No active channels open.</p>' : '';
+        editors.forEach(ed => {
+            editorDiv.innerHTML += `
+                <div class="project-card">
+                    <button class="block-btn" onclick="blockUser('${ed.phone}')">Restrict</button>
+                    <h4>${ed.name}</h4>
+                    <p>Channel: ${ed.phone}</p>
+                    <p><a href="${ed.portfolio}" target="_blank" style="color:var(--primary); text-decoration:none;">View Showreel ↗</a></p>
+                </div>`;
+        });
+    }
+
+    function approveToEditor(id) {
+        let modBudget = document.getElementById(`mod-budget-${id}`).value;
+        let order = orders.find(o => o.id === id);
+        if(order) { 
+            order.editorBudget = modBudget; 
+            order.status = 'Live'; 
+            localStorage.setItem('orders', JSON.stringify(orders)); 
+            alert('Broadcast deployed to feed successfully.'); 
+        }
+    }
+
+    function renderEditorProjects() {
+        let list = document.getElementById('project-list-editor');
+        let liveOrders = orders.filter(o =
